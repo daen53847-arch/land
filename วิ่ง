@@ -1,0 +1,21 @@
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+local speedButton = script.Parent
+local currentSpeed = 16  -- ความเร็วเริ่มต้น
+
+-- ปรับความเร็วของตัวละคร
+local function adjustSpeed(speed)
+    humanoid.WalkSpeed = speed
+end
+
+-- เมื่อคลิกปุ่ม จะปรับความเร็ว
+speedButton.MouseButton1Click:Connect(function()
+    -- เพิ่มหรือลดความเร็วทุกครั้งที่คลิก
+    if currentSpeed == 16 then
+        currentSpeed = 50  -- ความเร็วสูงสุด
+    else
+        currentSpeed = 16  -- ความเร็วเริ่มต้น
+    end
+    adjustSpeed(currentSpeed)
+end)
